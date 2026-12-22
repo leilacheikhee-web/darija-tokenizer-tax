@@ -1,0 +1,17 @@
+88b6feff6714da02c6199168e41458a6c25bd92e92aace1142938a1205592650  tokenizer_tax.py
+transformers 5.24.1 tiktoken 0.14.0
+skip mT5 (google/mt5-base): ValueError: Error parsing line b'\x0e' in .../spiece.model (protobuf version mismatch in the Colab image)
+DODa sentences: 48839 rows, 48818 with all three versions
+
+tokenizer                  eng tok  latin tok  arabic tok  tax latin  tax arabic
+DarijaBERT                 464,878    586,173     263,524       1.26        0.57
+XLM-RoBERTa                316,270    533,060     450,728       1.69        1.43
+BLOOM                      290,885    519,951     414,829       1.79        1.43
+Gemma 3                    299,724    529,810     458,850       1.77        1.53
+Mistral Nemo               297,211    557,111     459,158       1.87        1.54
+GPT-4o (o200k_base)        285,168    528,144     470,175       1.85        1.65
+Llama 3.2                  293,566    561,707     515,872       1.91        1.76
+DeepSeek V3                294,906    563,625     524,197       1.91        1.78
+Qwen 2.5                   293,883    567,393     527,553       1.93        1.80
+GPT-4 (cl100k_base)        293,633    567,660     847,471       1.93        2.89
+Phi-3.5 mini               321,949    611,030   1,129,133       1.90        3.51
