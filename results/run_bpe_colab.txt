@@ -1,0 +1,12 @@
+b0ed3ca331df02b4de2f30bf9ebaa7e667ab2686f91cb879e7e3dd0ecb1475b3  train_darija_bpe.py
+tokenizers 0.23.3 transformers 5.24.1
+DODa complete rows: 48818  train: 43937  held-out test: 4881
+
+tokenizer                   eng tok  latin tok  arabic tok  tax latin  tax arabic
+Darija BPE 8k (ours)         33,135     43,976      35,809       1.33        1.08
+Darija BPE 16k (ours)        30,925     40,550      32,152       1.31        1.04
+Darija BPE 32k (ours)        29,772     38,098      29,555       1.28        0.99
+GPT-4o (o200k_base)          28,041     52,014      46,503       1.85        1.66
+Gemma 3                      29,458     52,195      45,450       1.77        1.54
+Llama 3.2                    28,862     55,387      51,098       1.92        1.77
+Qwen 2.5                     28,899     55,942      52,240       1.94        1.81

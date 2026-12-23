@@ -1,0 +1,8 @@
+tokenizer,eng_tokens,darija_latin_tokens,darija_arabic_tokens,tax_latin,tax_arabic,tokens_per_sentence_latin,tokens_per_sentence_arabic
+Darija BPE 8k (ours),33135,43976,35809,1.3272,1.0807,9.01,7.336
+Darija BPE 16k (ours),30925,40550,32152,1.3112,1.0397,8.308,6.587
+Darija BPE 32k (ours),29772,38098,29555,1.2797,0.9927,7.805,6.055
+GPT-4o (o200k_base),28041,52014,46503,1.8549,1.6584,10.656,9.527
+Gemma 3,29458,52195,45450,1.7718,1.5429,10.694,9.312
+Llama 3.2,28862,55387,51098,1.919,1.7704,11.347,10.469
+Qwen 2.5,28899,55942,52240,1.9358,1.8077,11.461,10.703

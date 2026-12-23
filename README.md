@@ -51,8 +51,47 @@ python tokenizer_tax.py
 python plot_tax.py
 ```
 
+## Part 2: a Darija-aware tokenizer
+
+How much of the tax goes away with a vocabulary built for Darija? I trained byte-level BPE tokenizers, the same family as GPT-4o, Llama 3 and Qwen, on 90% of the DODa rows (43,937 sentences, all three versions) and counted tokens on the other 10% (4,881 held-out sentences that the tokenizers never saw). Every row below counts the same held-out sentences.
+
+![Darija BPE against production tokenizers](results/darija_bpe.png)
+
+| Tokenizer | English tokens | Darija, Latin | Darija, Arabic | Tax, Latin | Tax, Arabic |
+|---|---:|---:|---:|---:|---:|
+| Darija BPE 8k (ours) | 33,135 | 43,976 | 35,809 | 1.33x | 1.08x |
+| Darija BPE 16k (ours) | 30,925 | 40,550 | 32,152 | 1.31x | 1.04x |
+| Darija BPE 32k (ours) | 29,772 | 38,098 | 29,555 | 1.28x | 0.99x |
+| GPT-4o (`o200k_base`) | 28,041 | 52,014 | 46,503 | 1.85x | 1.66x |
+| Gemma 3 | 29,458 | 52,195 | 45,450 | 1.77x | 1.54x |
+| Llama 3.2 | 28,862 | 55,387 | 51,098 | 1.92x | 1.77x |
+| Qwen 2.5 | 28,899 | 55,942 | 52,240 | 1.94x | 1.81x |
+
+- **The 32k Darija tokenizer removes the Arabic-script tax.** It needs 29,555 tokens where GPT-4o needs 46,503 (36% fewer) and Qwen 2.5 needs 52,240 (43% fewer). Its Arabic-script tax is 0.99x, the same as English.
+- **Arabizi gets 27% cheaper than on GPT-4o** (38,098 tokens against 52,014), but still costs 1.28x English. Latin-letter Darija mixes digits for sounds (3, 7, 9) and has no fixed spelling, so it is harder to compress.
+- **Even 8k tokens are enough to beat every production tokenizer here on Darija**, with a vocabulary 25 times smaller than GPT-4o's.
+- **English costs 6% more on our 32k tokenizer than on GPT-4o** (29,772 against 28,041). That is the price of giving a small vocabulary to three scripts.
+
+The 32k tokenizer is saved as `results/darija_bpe_32k.json` and loads with `tokenizers.Tokenizer.from_file`.
+
+### Limits of part 2
+
+- The held-out sentences come from the same dataset as the training sentences, so the gain is an upper bound for this kind of everyday text. Text from other sources will compress less well.
+- 44k training sentences is a small corpus. A production tokenizer would train on millions of Darija sentences, plus French, which most Moroccans mix in.
+- A new tokenizer only helps a model that is trained or adapted with it. Swapping a tokenizer into an existing model needs embedding surgery and further training.
+
+## Run part 2
+
+```bash
+pip install "tokenizers<1" tiktoken transformers sentencepiece
+python train_darija_bpe.py --compare
+python plot_bpe.py
+```
+
+Run on Google Colab with tokenizers 0.23.3 and transformers 5.24.1. Raw output is in `results/run_bpe_colab.txt`, numbers in `results/darija_bpe_compare.csv`.
+
 ## Next
 
 1. Measure the tax on real Darija WhatsApp-style text, including code-switching with French.
-2. Train a small Darija-aware BPE tokenizer and measure how much of the tax it removes.
+2. Train the Darija tokenizer on a larger Darija and French corpus and test it on text from other sources.
 3. Turn the tax into money: cost per 1,000 Darija messages on each API at current prices.
