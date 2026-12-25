@@ -6,6 +6,10 @@ I took the 48,818 human-reviewed parallel sentences of the Darija Open Dataset (
 
 ![Darija tokenizer tax](results/tokenizer_tax.png)
 
+## How it fits together
+
+![Tokenizer tax pipeline](results/tokenizer_pipeline.svg)
+
 ## Results
 
 | Tokenizer | English tokens | Darija, Latin | Darija, Arabic | Tax, Latin | Tax, Arabic |
